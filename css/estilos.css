@@ -90,12 +90,30 @@ main {
   padding-block-end: 5rem;
 }
 
+main section[aria-labelledby="titulo-articulos"] > ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
 a {
   color: var(--brand);
 }
 
 h1, h2, h3 {
   line-height: 1.2;
+}
+
+section > h2 {
+  &::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    margin-block-start: 0.35rem;
+    background-color: var(--brand);
+    border-radius: 9999px;
+  }
 }
 
 p {
@@ -106,6 +124,11 @@ img, picture, svg {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+::selection {
+  background-color: var(--color-primary-100);
+  color: var(--text-main);
 }
 
 .icon {
@@ -189,21 +212,6 @@ nav {
     box-shadow: var(--shadow-md);
   }
 
-  img {
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    object-position: center top;
-    background-color: var(--color-neutral-100);
-  }
-
-  .badge {
-    position: absolute;
-    inset-block-start: 0.75rem;
-    inset-inline-start: 0.75rem;
-    z-index: 1;
-  }
-
   h3 {
     color: var(--text-main);
 
@@ -221,27 +229,26 @@ nav {
     color: var(--brand);
     font-weight: 700;
   }
-
-  button {
-    display: inline-block;
-    min-height: 2.75rem;
-    padding: 0.75rem 1rem;
-    background-color: var(--brand);
-    color: var(--bg-card);
-    border: 0;
-    border-radius: var(--radius-md);
-
-    &:hover {
-      background-color: var(--brand-hover);
-    }
-  }
 }
 
 h2 + .card {
   border-top: 2px solid var(--brand);
 }
 
+.card-cover,
+.card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center top;
+  background-color: var(--color-neutral-100);
+}
+
 .badge {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
   display: inline-block;
   background-image: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-800));
   color: var(--bg-card);
@@ -254,8 +261,75 @@ h2 + .card {
   }
 }
 
+.badge--featured {
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-inline-end: 0.4rem;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}
+
 article:has(.badge:not(:empty)) {
   border-color: var(--brand);
+}
+
+.btn-primary,
+.card button {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--brand);
+  color: var(--bg-card);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--brand-hover);
+  }
+}
+
+.book-cover-wrap {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+}
+
+.book-detail .card-cover {
+  width: 200px;
+}
+
+.book-author {
+  color: var(--text-muted);
+}
+
+.book-price {
+  color: var(--brand);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.book-synopsis {
+  max-width: 65ch;
+
+  > p:first-of-type::first-letter {
+    font-family: var(--font-body);
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 0.9;
+    float: left;
+    margin-inline-end: 0.5rem;
+    color: var(--brand);
+  }
+}
+
+.book-specs li::marker {
+  color: var(--brand);
+  font-weight: 700;
 }
 
 .drawer {
